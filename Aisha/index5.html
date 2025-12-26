@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детское меню</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f0e6; /* Мягкий бежевый фон */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            color: #2e4a35; /* Оливковый текст */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f5f0e6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(46, 74, 53, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f5f0e6;
+        }
+
+        .header h1 {
+            font-size: 3.2rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            line-height: 1;
+            margin-bottom: 5px;
+            color: #2e4a35;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 20px 20px;
+        }
+
+        .dish-card {
+            background: white;
+            border: 2px solid #e6d9c2; /* Светло-бежевая рамка */
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(230, 217, 194, 0.4);
+        }
+
+        .dish-number {
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background: #d4af37; /* Золотой (как золото) */
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .dish-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2e4a35;
+        }
+
+        .dish-desc {
+            font-size: 0.88rem;
+            color: #5a5a5a;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .dish-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d4af37; /* Золотой */
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .back-button {
+            display: block;
+            margin: 30px auto 40px;
+            padding: 12px 28px;
+            background: #d4af37; /* Золотой */
+            color: #2e4a35;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.3s ease;
+            border: 2px solid #c19e2f;
+            width: fit-content;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .back-button:hover {
+            background: #c19e2f;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.3rem;
+            }
+            .dish-card {
+                padding: 16px;
+            }
+            .dish-number {
+                width: 28px;
+                height: 28px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Детское<br>Меню</h1>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Блюдо 1 -->
+            <div class="dish-card">
+                <div class="dish-number">1</div>
+                <div class="dish-title">Мини-котлетки с овощами</div>
+                <div class="dish-desc">Нежные куриные котлетки ручной формовки с морковью и кабачком, приготовленные на пару.</div>
+                <div class="dish-price">350₽</div>
+            </div>
+
+            <!-- Блюдо 2 -->
+            <div class="dish-card">
+                <div class="dish-number">2</div>
+                <div class="dish-title">Паста с сыром и брокколи</div>
+                <div class="dish-desc">Мягкие рожки с нежным сливочным соусом и маленькими соцветиями брокколи — вкусно и полезно!</div>
+                <div class="dish-price">320₽</div>
+            </div>
+
+            <!-- Блюдо 3 -->
+            <div class="dish-card">
+                <div class="dish-number">3</div>
+                <div class="dish-title">Рыбные крокеты с картофелем</div>
+                <div class="dish-desc">Нежные рыбные котлетки из филе минтая с картофельным пюре и соусом из йогурта.</div>
+                <div class="dish-price">380₽</div>
+            </div>
+
+            <!-- Блюдо 4 -->
+            <div class="dish-card">
+                <div class="dish-number">4</div>
+                <div class="dish-title">Фруктовое ассорти</div>
+                <div class="dish-desc">Свежие бананы, яблоки, киви и виноград — нарезаны на удобные кусочки.</div>
+                <div class="dish-price">250₽</div>
+            </div>
+
+            <!-- Блюдо 5 -->
+            <div class="dish-card">
+                <div class="dish-number">5</div>
+                <div class="dish-title">Домашний йогурт с ягодами</div>
+                <div class="dish-desc">Натуральный йогурт без сахара с клубникой, малиной и ложечкой мёда.</div>
+                <div class="dish-price">280₽</div>
+            </div>
+
+            <!-- Блюдо 6 -->
+            <div class="dish-card">
+                <div class="dish-number">6</div>
+                <div class="dish-title">Сок или компот</div>
+                <div class="dish-desc">Свежевыжатый яблочный сок или домашний компот из сухофруктов без сахара.</div>
+                <div class="dish-price">150₽</div>
+            </div>
+        </div>
+
+        <!-- КНОПКА НАЗАД -->
+        <a href="../Aisha/index1.html" class="back-button">← Назад к меню</a>
+    </div>
+</body>
+</html>

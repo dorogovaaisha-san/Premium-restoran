@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Классическое меню</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2e4a35; /* Оливково-зелёный */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #2e4a35;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #2e4a35;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 5px;
+            color: #f5f0e6; /* Бежевый текст */
+        }
+
+        .header span {
+            font-size: 3rem;
+            opacity: 0.8;
+            display: block;
+            color: #f5f0e6;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .dish-card {
+            background: #3a5a40; /* Темнее оливковый */
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dish-number {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: #e6d9c2; /* Бежевый */
+            color: #6B8E23;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .dish-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #f5f0e6;
+        }
+
+        .dish-desc {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            color: #f5f0e6;
+        }
+
+        .dish-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e6d9c2; /* Бежевый */
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .dish-image {
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .best-seller {
+            position: relative;
+        }
+
+        .best-seller::after {
+            content: "Best Seller";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e6d9c2;
+            color: #2e4a35;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .back-button {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #e6d9c2;
+            color: #2e4a35;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #d4c7b3;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            .dish-card {
+                padding: 15px;
+            }
+            .dish-number {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Классическое<br>Меню</h1>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Блюдо 1 -->
+            <div class="dish-card">
+                <div class="dish-number">1</div>
+                <div class="dish-title">Салат «Цезарь» с курицей</div>
+                <div class="dish-desc">Хрустящий салат-латук, хрустящие гренки и сочное куриное филе, объединённые в нежный соус с анчоусами, чесноком и свежим лимоном.</div>
+                <div class="dish-price">550р</div>
+            </div>
+
+            <div class="dish-card">
+                <div class="dish-number">2</div>
+                <div class="dish-title">Греческий салат</div>
+                <div class="dish-desc">Хрустящие овощи, сыр фета и оливки — всё, что нужно для летнего настроения.</div>
+                <div class="dish-price">600р</div>
+            </div>
+
+            <!-- Блюдо 2 -->
+            <div class="dish-card">
+                <div class="dish-number">3</div>
+                <div class="dish-title">Мясное ассорти</div>
+                <div class="dish-desc">Ароматный ребрышки в медово-остром маринаде,запечённые до нежности, с картофельным пюре и свежими овощами.</div>
+                <div class="dish-price">1750р</div>
+            </div>
+
+            <!-- Блюдо 3 -->
+            <div class="dish-card">
+                <div class="dish-number">4</div>
+                <div class="dish-title">Крем-суп из белых грибов</div>
+                <div class="dish-desc">Нежный крем-суп из белых грибов, приготовленный с сливками и свежим шалфеем, подавая с хрустящими гренками.</div>
+                <div class="dish-price">600р</div>
+            </div>
+
+            <!-- Блюдо 4 -->
+            <div class="dish-card">
+                <div class="dish-number">5</div>
+                <div class="dish-title">Борщ с говядиной и сметаной</div>
+                <div class="dish-desc">Густой борщ с говядиной, тушеный до мягкости и с пикантностью чеснока подаваемый с горкой сметаны и свежей зеленью</div>
+                <div class="dish-price">455р</div>
+            </div>
+
+            <!-- Блюдо 5 -->
+            <div class="dish-card">
+                <div class="dish-number">6</div>
+                <div class="dish-title">Куриный рулет с шпинатом и сыром</div>
+                <div class="dish-desc">Нежный куриный рулет с шпинатом и сыром, запечённый до золотистой корочки и поданный с картофельным пюре.</div>
+                <div class="dish-price">650р</div>
+            </div>
+
+            
+        </div>
+
+        <!-- КНОПКА НАЗАД -->
+        <a href="../Aisha/index1.html" class="back-button">← Назад к меню</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сезонное меню</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f0e6; /* Бежевый фон */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            color: #3a3024; /* Тёмно-коричневый текст */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f5f0e6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f5f0e6;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            line-height: 1;
+            margin-bottom: 5px;
+            color: #6B4D3A; /* Тёплый коричневый */
+        }
+
+        .header span {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            display: block;
+            color: #8B6B4D;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .dish-card {
+            background: #fff8f0; /* Очень светлый крем */
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.3s ease;
+            border: 1px solid #e8dfd5;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .dish-number {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: #8B6B4D; /* Коричневый акцент */
+            color: #f5f0e6;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .dish-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #6B4D3A;
+        }
+
+        .dish-desc {
+            font-size: 0.88rem;
+            opacity: 0.85;
+            margin-bottom: 15px;
+            line-height: 1.45;
+            color: #5a4a3f;
+        }
+
+        .dish-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #8B6B4D;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .best-seller {
+            position: relative;
+        }
+
+        .best-seller::after {
+            content: "Сезонное";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #8B6B4D;
+            color: #f5f0e6;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .back-button {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #8B6B4D;
+            color: #f5f0e6;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #6B4D3A;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.3rem;
+            }
+            .dish-card {
+                padding: 15px;
+            }
+            .dish-number {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Сезонное<br>Меню</h1>
+            <span>Осень 2025 — свежие грибы, тыква, дичь и лесные ягоды</span>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Блюдо 1 -->
+            <div class="dish-card best-seller">
+                <div class="dish-number">1</div>
+                <div class="dish-title">Суп-пюре из тыквы с карамельным орехом</div>
+                <div class="dish-desc">Нежный суп из мускатной тыквы, с кокосовыми сливками и хрустящими орехами пекан, приправленный мускатным орехом.</div>
+                <div class="dish-price">650₽</div>
+            </div>
+
+            <!-- Блюдо 2 -->
+            <div class="dish-card">
+                <div class="dish-number">2</div>
+                <div class="dish-title">Салат с диким рисом и клюквой</div>
+                <div class="dish-desc">Дикий рис, запечённая свекла, клюквенный конфи, руккола и козий сыр в бальзамическом соусе.</div>
+                <div class="dish-price">720₽</div>
+            </div>
+
+            <!-- Блюдо 3 -->
+            <div class="dish-card">
+                <div class="dish-number">3</div>
+                <div class="dish-title">Лисички в сливочном соусе</div>
+                <div class="dish-desc">Свежие лисички, тушеные в сливках с тимьяном, подаются с домашней гречневой лепёшкой.</div>
+                <div class="dish-price">980₽</div>
+            </div>
+
+            <!-- Блюдо 4 -->
+            <div class="dish-card">
+                <div class="dish-number">4</div>
+                <div class="dish-title">Филе утки с ягодным соусом</div>
+                <div class="dish-desc">Утиное филе с хрустящей корочкой, глазированное мёдом, с соусом из клюквы и чёрной смородины, подаётся с пюре из пастернака.</div>
+                <div class="dish-price">1 850₽</div>
+            </div>
+
+            <!-- Блюдо 5 -->
+            <div class="dish-card">
+                <div class="dish-number">5</div>
+                <div class="dish-title">Трюфельный картофель</div>
+                <div class="dish-desc">Картофельное пюре с белыми трюфелями и пармезаном — нежное, ароматное и невероятно насыщенное.</div>
+                <div class="dish-price">750₽</div>
+            </div>
+
+            <!-- Блюдо 6 -->
+            <div class="dish-card">
+                <div class="dish-number">6</div>
+                <div class="dish-title">Яблочно-грейпфрутовый десерт</div>
+                <div class="dish-desc">Запечённые яблоки с грейпфрутовым конфи, меренгой и лёгким ванильным кремом.</div>
+                <div class="dish-price">580₽</div>
+            </div>
+        </div>
+
+        <!-- КНОПКА НАЗАД -->
+        <a href="../Aisha/index1.html" class="back-button">← Назад к меню</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Десертное меню</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f4ed; /* Нежный бежевый фон */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            color: #5a4a42; /* Тёплый коричневый текст */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f8f4ed;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(90, 74, 66, 0.15);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f8f4ed;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 5px;
+            color: #8b6f5d; /* Тёплый коричневый */
+        }
+
+        .header span {
+            font-size: 1rem;
+            opacity: 0.7;
+            display: block;
+            color: #d4a5a5; /* Розовый акцент */
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .dish-card {
+            background: #fff9f5; /* Очень светлый беж с розовым подтоном */
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #f0e6dc;
+            box-shadow: 0 4px 12px rgba(212, 165, 165, 0.1);
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(212, 165, 165, 0.2);
+        }
+
+        .dish-number {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: #d4a5a5; /* Розовый */
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .dish-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #8b6f5d;
+        }
+
+        .dish-desc {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            color: #5a4a42;
+        }
+
+        .dish-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d4a5a5; /* Розовый акцент */
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .dish-image {
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 2px 6px rgba(139, 111, 93, 0.1);
+        }
+
+        .best-seller {
+            position: relative;
+        }
+
+        .best-seller::after {
+            content: "Best Seller";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d4a5a5;
+            color: white;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .back-button {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #d4a5a5;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #c29292;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            .dish-card {
+                padding: 15px;
+            }
+            .dish-number {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span>СЛАДКИЕ УДОВОЛЬСТВИЯ</span>
+            <h1>Десертное<br>Меню</h1>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Блюдо 1 -->
+            <div class="dish-card best-seller">
+                <div class="dish-number">1</div>
+                <div class="dish-title">Авторский чизкейк</div>
+                <div class="dish-desc">Нежнейший сливочный чизкейк на миндальной основе с ягодным соусом и свежей малиной.</div>
+                <div class="dish-price">550₽</div>
+            </div>
+
+            <!-- Блюдо 2 -->
+            <div class="dish-card">
+                <div class="dish-number">2</div>
+                <div class="dish-title">Медовик ручной работы</div>
+                <div class="dish-desc">Традиционный медовик с нежным сметанным кремом, выдержанный два дня для идеального пропитывания.</div>
+                <div class="dish-price">450₽</div>
+            </div>
+
+            <!-- Блюдо 3 -->
+            <div class="dish-card">
+                <div class="dish-number">3</div>
+                <div class="dish-title">Пломбир с карамелью</div>
+                <div class="dish-desc">Домашнее мороженое из фермерских сливок с хрустящей солёной карамелью и орехами пекан.</div>
+                <div class="dish-price">400₽</div>
+            </div>
+
+            <!-- Блюдо 4 -->
+            <div class="dish-card">
+                <div class="dish-number">4</div>
+                <div class="dish-title">Тирамису</div>
+                <div class="dish-desc">Итальянская классика: бисквит «савоярди», пропитанный кофе и ликёром, с нежным маскарпоне.</div>
+                <div class="dish-price">500₽</div>
+            </div>
+
+            <!-- Блюдо 5 -->
+            <div class="dish-card">
+                <div class="dish-number">5</div>
+                <div class="dish-title">Фруктовая композиция</div>
+                <div class="dish-desc">Сезонные ягоды и фрукты, украшенные съедобными цветами и поливаемые мёдом с лавандой.</div>
+                <div class="dish-price">480₽</div>
+            </div>
+
+            <!-- Блюдо 6 -->
+            <div class="dish-card">
+                <div class="dish-number">6</div>
+                <div class="dish-title">Шоколадный фондю</div>
+                <div class="dish-desc">Растопленный тёмный шоколад с фруктами, маршмеллоу и печеньем для погружения.</div>
+                <div class="dish-price">850₽</div>
+            </div>
+        </div>
+
+        <!-- КНОПКА НАЗАД -->
+        <a href="../Aisha/index1.html" class="back-button">← Назад к меню</a>
+    </div>
+</body>
+</html>

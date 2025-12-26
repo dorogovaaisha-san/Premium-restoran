@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вегетарианское меню</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f0e6; /* Бежевый фон — основа */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            color: #2e2e2e; /* Тёмно-серый текст */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f5f0e6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f5f0e6;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 5px;
+            color: #2e4a35; /* Тёмно-оливковый */
+        }
+
+        .header span {
+            font-size: 1rem;
+            opacity: 0.7;
+            display: block;
+            color: #2e4a35;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .dish-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+
+        .dish-number {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: #c23b22; /* Насыщенный красный */
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .dish-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2e4a35;
+        }
+
+        .dish-desc {
+            font-size: 0.85rem;
+            color: #5a5a5a;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .dish-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #c23b22; /* Красный — акцент */
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .best-seller {
+            position: relative;
+        }
+
+        .best-seller::after {
+            content: "Best Seller";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #c23b22;
+            color: white;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .back-button {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #c23b22; /* Красная кнопка */
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.3s ease;
+            width: fit-content;
+        }
+
+        .back-button:hover {
+            background: #a12e1a;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            .dish-card {
+                padding: 15px;
+            }
+            .dish-number {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span>VEGETARIAN MENU</span>
+            <h1>Вегетарианское</h1>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Блюдо 1 -->
+            <div class="dish-card best-seller">
+                <div class="dish-number">1</div>
+                <div class="dish-title">Фаршированные баклажаны</div>
+                <div class="dish-desc">Баклажаны, фаршированные рисом, грибами, томатами и свежей зеленью, запечённые под сливочным соусом.</div>
+                <div class="dish-price">690₽</div>
+            </div>
+
+            <!-- Блюдо 2 -->
+            <div class="dish-card">
+                <div class="dish-number">2</div>
+                <div class="dish-title">Салат «Богатырь»</div>
+                <div class="dish-desc">Тёплый салат с запечённой свёклой, козьим сыром, грецкими орехами и руколой, заправленный мёдом и бальзамиком.</div>
+                <div class="dish-price">580₽</div>
+            </div>
+
+            <!-- Блюдо 3 -->
+            <div class="dish-card">
+                <div class="dish-number">3</div>
+                <div class="dish-title">Паста с трюфельным маслом</div>
+                <div class="dish-desc">Тальятелле с пармезаном, шампиньонами и каплей белого трюфельного масла — элегантно и насыщенно.</div>
+                <div class="dish-price">850₽</div>
+            </div>
+
+            <!-- Блюдо 4 -->
+            <div class="dish-card">
+                <div class="dish-number">4</div>
+                <div class="dish-title">Суп-пюре из тыквы</div>
+                <div class="dish-desc">Нежный тыквенный крем-суп с кокосовым молоком, имбирём и тыквенными семечками.</div>
+                <div class="dish-price">450₽</div>
+            </div>
+
+            <!-- Блюдо 5 -->
+            <div class="dish-card">
+                <div class="dish-number">5</div>
+                <div class="dish-title">Овощной тагин</div>
+                <div class="dish-desc">Тушёные овощи с нутом, изюмом, куркумой и кориандром в глиняном горшочке — по-мароккански.</div>
+                <div class="dish-price">720₽</div>
+            </div>
+
+            <!-- Блюдо 6 -->
+            <div class="dish-card">
+                <div class="dish-number">6</div>
+                <div class="dish-title">Веганский чизкейк</div>
+                <div class="dish-desc">Сливочный десерт из кешью и кокоса на миндальной основе с ягодным соусом.</div>
+                <div class="dish-price">420₽</div>
+            </div>
+        </div>
+
+        <!-- КНОПКА НАЗАД -->
+        <a href="C:\Users\Stu\Desktop\Новая папка\indexCssItog (1).html" class="back-button">← Назад к меню</a>
+    </div>
+</body>
+</html>

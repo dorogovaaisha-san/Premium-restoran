@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Belle Époque</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #b89177; 
+            --secondary: #b89177; 
+            --accent: #d1a07f; 
+            --light: #ffffff; 
+            --dark: #1a1a1a;
+            --text: #333333;
+            --light-gray: #f5f5f5;
+        }
+
+         :root.H1 {
+            --primaryH1: #b89177; 
+            --secondaryH2: #b89177; 
+            --accentH3: #d1a07f; 
+            --lightH4: #ffffff; 
+            --darkH5: #1a1a1a;
+            --textH6: #333333;
+            --light-grayH7: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Главный баннер */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.pinimg.com/1200x/a1/2e/07/a12e07129c6572a6bef2a0b14e56475a.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: #88b430; /* Темно-зеленый при наведении */
+        }
+
+        /* Разделы */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color:  #6B8E23;
+            position: relative;
+        }
+
+        .section-title2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color:  #6B8E23;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        /* О ресторане */
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color:  #6B8E23;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Меню */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 2px solid #eee;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .menu-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .menu-item p {
+            color: #666;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+        
+
+        /* Типы свадеб */
+        .wedding-types {
+            background-color: var(--light-gray);
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .type-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 2px solid #eee;
+        }
+
+        .type-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .type-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .type-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .type-card p {
+            color: #666;
+        }
+
+        /* Залы */
+        .halls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .hall-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .hall-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .hall-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hall-image2 {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hall-info {
+            padding: 1.5rem;
+            background: white;
+        }
+
+        .hall-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .hall-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .capacity {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        /* Отзывы */
+        .reviews {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .reviews .section-title {
+            color: white;
+        }
+
+        .reviews .section-title:after {
+            background: var(--accent);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .review-text:before,
+        .review-text:after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--accent);
+            position: absolute;
+        }
+
+        .review-text:before {
+            top: -10px;
+            left: -10px;
+        }
+
+        .review-text:after {
+            bottom: -20px;
+            right: -10px;
+        }
+
+        .review-author {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        /* Контакты */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            color: var(--accent);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Футер */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-column p,
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .btn {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">La Belle Époque</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">О ресторане</a></li>
+                    <li><a href="#menu">Меню</a></li>
+                    <li><a href="#halls">Залы</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Вкус, который остаётся с вами</h1>
+            <p>Элегантные залы, изысканная кухня и безупречный сервис</p>
+            <a href="#contact" class="btn">Забронировать столик или зал</a>
+        </div>
+    </section>
+
+    <!-- О ресторане -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">О ресторане</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Идеальное место для вашего вечера</h3>
+                        <p>Ресторан La Belle Époque — это более чем 15 лет опыта в создании незабываемых гастрономических впечатлений. Наша команда профессионалов делает каждый ваш визит по-настоящему особенным — от первого бокала до последнего кусочка десерта.</p>
+                        <p>Мы предлагаем индивидуальный подход к каждому гостю: гибкую систему бронирования, возможность выбора меню под ваши предпочтения и настроение — будь то романтический ужин, семейный праздник или деловая встреча.</p>
+                        <p>Наши залы созданы для комфорта — от уютных уголков до просторных пространств. Шеф-повар создаёт уникальное меню, где каждое блюдо — история, а каждый ингредиент — забота о вашем удовольствии.</p>
+                </div>
+                <div class="about-image">
+                    <img src="" alt="Интерьер ресторана">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Меню -->
+    <section id="menu" class="section">
+        <div class="container">
+            <h2 class="section-title">Наше меню</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="hall-image2" style="background-image: url('https://i.pinimg.com/1200x/26/1b/29/261b29395779c14592ff418310cf28c6.jpg');"></div>
+                    <h4>Классическое</h4>
+                    <p>Традиционное меню с изысканными блюдами европейской кухни</p>
+                    <div class="price">от 1500/2000 ₽|чел</div>
+                    <a href="../Aisha/index2.html" style="display: inline-block; margin-top: 10px; color: #b88e6b; text-decoration: underline;">Подробнее</a>
+                </div>
+                <div class="menu-item">
+                     <div class="hall-image2" style="background-image: url('https://i.pinimg.com/1200x/b7/98/14/b79814c7c813e47bc0fe056904d12d15.jpg');"></div>
+                     <h4>Премиум</h4>
+                    <p>Элитные ингредиенты, авторские блюда и изысканные напитки</p>
+                    <div class="price">от 3500/4000 ₽|чел</div>
+                    <a href="../Aisha/index3.html" style="display: inline-block; margin-top: 10px; color: #b88e6b; text-decoration: underline;">Подробнее</a>
+                </div>
+                <div class="menu-item">
+                    <div class="hall-image2" style="background-image: url('https://i.pinimg.com/1200x/ab/ac/92/abac92663dd9b2f5fe7d5bc3ce13bd57.jpg');"></div>
+                    <h4>Вегетарианское</h4>
+                    <p>Сбалансированное меню для гостей, придерживающихся вегетарианской диеты</p>
+                    <div class="price">от 2800/3000 ₽|чел</div>
+                    <a href="../Aisha/index4.html" style="display: inline-block; margin-top: 10px; color: #b88e6b; text-decoration: underline;">Подробнее</a>
+                </div>
+                <div class="menu-item">
+                    <div class="hall-image2" style="background-image: url('https://i.pinimg.com/736x/84/95/92/849592ee25f1ebf65079b3d725271dad.jpg');"></div>
+                    <h4>Детское меню</h4>
+                    <p>Нежные, полезные и вкусные блюда, созданные с учётом возрастных особенностей и предпочтений самых маленьких гостей</p>
+                    <div class="price">от 1000/1400 ₽|чел</div>
+                    <a href="../Aisha/index5.html" style="display: inline-block; margin-top: 10px; color: #b88e6b; text-decoration: underline;">Подробнее</a>
+                </div>
+                <div class="menu-item">
+                    <div class="hall-image2" style="background-image: url('https://i.pinimg.com/1200x/1d/02/18/1d02184d40218caebbc8c96e1cf1302b.jpg');"></div>
+                    <h4>Сезонное меню</h4>
+                    <p>Обновляется раз в сезон.Акцент на локальных, свежих продуктах: белые трюфели зимой, спаржа весной, дикие ягоды летом и т.д.</p>
+                    <div class="price">от 2000/2500 ₽|чел</div>
+                    <a href="../Aisha/index6.html" style="display: inline-block; margin-top: 10px; color: #b88e6b; text-decoration: underline;">Подробнее</a>
+                </div>
+                <div class="menu-item">
+                    <div class="hall-image2" style="background-image: url('https://i.pinimg.com/1200x/9d/3b/1a/9d3b1ac9ab60ac9e4a9a62e82c081154.jpg');"></div>
+                    <h4>Десертное меню</h4>
+                    <p>Отдельное меню только из десертов,с элементами молекулярной кухни. Авторские мороженое и сорбеты, Сезонные фруктовые композиции </p>
+                    <div class="price">от 500/1500 ₽|чел</div>
+                    <a href="../Aisha/index7.html" style="display: inline-block; margin-top: 10px; color: #b88e6b; text-decoration: underline;">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Залы -->
+    <section id="halls" class="section">
+        <div class="container">
+            <h2 class="section-title">Наши залы</h2>
+            <div class="halls-grid">
+                <div class="hall-card">
+                    <div class="hall-image" style="background-image: url('https://i.pinimg.com/1200x/a1/2e/07/a12e07129c6572a6bef2a0b14e56475a.jpg');"></div>
+                    <div class="hall-info">
+                        <h4>Основной зал</h4>
+                        <p>Основной зал — просторный, центральный и оформлен в стиле ресторана, идеален для обедов и ужинов.</p>
+                        <div class="capacity">
+                            <span>Вместимость</span>
+                            <span>до 250 людей</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hall-card">
+                    <div class="hall-image" style="background-image: url('https://i.pinimg.com/736x/8c/54/a4/8c54a4f0b022e3d85395669670870e71.jpg');"></div>
+                    <div class="hall-info">
+                        <h4>VIP-зал / Приватный зал</h4>
+                        <p>Повышенный комфорт, отдельное меню и персональной обслуживанием для деловых встреч, романтических ужинов.</p>
+                        <div class="capacity">
+                            <span>Вместимость</span>
+                            <span>По вашему желанию</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hall-card">
+                    <div class="hall-image" style="background-image: url('https://i.pinimg.com/1200x/be/78/ec/be78eccd041ca956f8ad295bceb56254.jpg');"></div>
+                    <div class="hall-info">
+                        <h4>Летняя терраса / Веранда</h4>
+                        <p>Идеальна для тёплого сезона и атмосферы на свежем воздухе. Наслаждайтесь видом и уютом</p>
+                        <div class="capacity">
+                            <span>Вместимость</span>
+                            <span>до 55 людей</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hall-card">
+                    <div class="hall-image" style="background-image: url('https://i.pinimg.com/736x/dd/ec/98/ddec984655168edee6928ae70c82a632.jpg');"></div>
+                    <div class="hall-info">
+                        <h4>Банкетный зал/терраса</h4>
+                        <p> Предназначен для проведения свадеб, юбилеев, корпоративов и других мероприятий.</p>
+                        <div class="capacity">
+                            <span>Вместимость</span>
+                            <span>до 200 человек</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hall-card">
+                    <div class="hall-image" style="background-image: url('https://i.pinimg.com/1200x/f5/f3/2f/f5f32facd4f4296b46100fc61050769e.jpg');"></div>
+                    <div class="hall-info">
+                        <h4>Детская зона</h4>
+                        <p>Безопасное и весёлое пространство, где дети играют, а родители наслаждаются ужином</p>
+                        <div class="capacity">
+                            <span>Вместимость</span>
+                            <span>до 40 детей</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hall-card">
+                    <div class="hall-image" style="background-image: url('https://i.pinimg.com/736x/fe/0b/cd/fe0bcd469f982f54ea59006312bb09ab.jpg');"></div>
+                    <div class="hall-info">
+                        <h4>Зал "Подводный мир"</h4>
+                        <p>Уютное пространство, окружённое живыми аквариумами с плавающими рыбками.Создаёт атмосферу спокойствия и утончённого комфорта</p>
+                        <div class="capacity">
+                            <span>Вместимость</span>
+                            <span>до 40 человек</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="section reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы наших клиентов</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-text">
+                        «Детская зона — настоящий спаситель для семейного вечера!
+                        Удивительно, как продуманно всё организовано: мягкие модули, тихая музыка, аниматор, который не навязывается, но всегда рядом. Дети были заняты и счастливы — мы смогли насладиться ужином без спешки. Особенно оценили, что зона видна из основного зала — чувство безопасности и покоя. Спасибо за заботу о маленьких гостях!»
+                    </div>
+                    <div class="review-author">— Мария и Дмитрий</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-text">
+                        «Приватная зона «Королевский уголок» — идеальное место для особенных моментов.
+                        Выбрали её для романтического ужина — тишина, уютное освещение, персональный официант и меню по индивидуальному запросу. Всё было на высшем уровне: от подбора вин до внимания к мелочам. Ощущение, что ты в своём собственном пространстве — даже когда вокруг праздник. Настоящий уровень премиума!»
+                    </div>
+                    <div class="review-author">— Екатерина и Алексей</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-text">
+                        «Общий зал — воплощение элегантности и безупречного стиля.
+                        Каждая деталь продумана: от расстановки столиков до звукового фона. Сервис — как будто вы дома, только с лучшей едой и бокалом шампанского. Особенно поразила гибкость персонала: быстро учли наши пожелания по меню и оформлению стола. Идеально для деловых встреч или просто чтобы побаловать себя.»
+                    </div>
+                    <div class="review-author">— Анастасия и Сергей</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Контактная информация</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>г. Нальчик ул.Толстова д.110</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+7 (495) 123-45-67</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@labelleepoque.ru</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Ежедневно: 9:00 - 22:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Телефон" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Сообщение"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>La Belle Époque</h4>
+                    <p>Ресторан премиум-класса с 2022 года. Создаем незабываемые моменты</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Быстрые ссылки</h4>
+                    <a href="#home">Главная</a>
+                    <a href="#about">О ресторане</a>
+                    <a href="#menu">Меню</a>
+                    <a href="#halls">Залы</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Услуги</h4>
+                    <a href="#">Банкеты</a>
+                    <a href="#">Корпоративные мероприятия</a>
+                    <a href="#">Фуршеты</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 La Belle Époque. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация при прокрутке
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-item, .type-card, .hall-card, .review-card').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

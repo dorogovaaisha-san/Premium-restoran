@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Премиум меню</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f4ed; /* Теплый бежевый фон */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f8f4ed;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f8f4ed;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 5px;
+            color: #5a7b52; /* Оливковый */
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .dish-card {
+            background: white;
+            border: 1px solid #e8e2d6;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(90, 123, 82, 0.15);
+        }
+
+        .dish-number {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: #5a7b52; /* Оливковый */
+            color: #f8f4ed;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .dish-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #5a7b52;
+        }
+
+        .dish-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.45;
+        }
+
+        .dish-price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #5a7b52;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .best-seller {
+            position: relative;
+        }
+
+        .best-seller::after {
+            content: "Best Seller";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #5a7b52;
+            color: #f8f4ed;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .back-button {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #5a7b52;
+            color: #f8f4ed;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.3s ease;
+            width: fit-content;
+            box-shadow: 0 3px 8px rgba(90, 123, 82, 0.2);
+        }
+
+        .back-button:hover {
+            background: #4a6542;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            .dish-card {
+                padding: 15px;
+            }
+            .dish-number {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Премиум<br>Меню</h1>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Блюдо 1 -->
+            <div class="dish-card best-seller">
+                <div class="dish-number">1</div>
+                <div class="dish-title">Утиное филе с трюфельным соусом</div>
+                <div class="dish-desc">Подаётся с соусом из чёрных трюфелей, карамелизированными корнеплодами и розмариновым картофелем.</div>
+                <div class="dish-price">2450 ₽</div>
+            </div>
+
+            <!-- Блюдо 2 -->
+            <div class="dish-card">
+                <div class="dish-number">2</div>
+                <div class="dish-title">Тартар из тунца с авокадо</div>
+                <div class="dish-desc">Свежий тартар из тунца, соус васаби-майо, кубики авокадо и хрустящие васаби-чипсы.</div>
+                <div class="dish-price">1850 ₽</div>
+            </div>
+
+            <!-- Блюдо 3 -->
+            <div class="dish-card">
+                <div class="dish-number">3</div>
+                <div class="dish-title">Лосось по-средиземноморски</div>
+                <div class="dish-desc">Филе лосося в травах, запечённое в оливковом масле с томатами черри, оливками и каперсами.</div>
+                <div class="dish-price">2100 ₽</div>
+            </div>
+
+            <!-- Блюдо 4 -->
+            <div class="dish-card">
+                <div class="dish-number">4</div>
+                <div class="dish-title">Крем-суп из белых грибов с трюфелем</div>
+                <div class="dish-desc">Бархатистый суп из лесных грибов, украшенный тонкой стружкой чёрного трюфеля и сметаной.</div>
+                <div class="dish-price">950 ₽</div>
+            </div>
+
+            <!-- Блюдо 5 -->
+            <div class="dish-card">
+                <div class="dish-number">5</div>
+                <div class="dish-title">Десерт: Медовик с малиновым кули</div>
+                <div class="dish-desc">Нежный медовик с ванильным кремом и свежим малиновым соусом ручной работы.</div>
+                <div class="dish-price">750 ₽</div>
+            </div>
+
+            <!-- Блюдо 6 -->
+            <div class="dish-card">
+                <div class="dish-number">6</div>
+                <div class="dish-title">Сырная тарелка премиум</div>
+                <div class="dish-desc">Ассорти из французских и итальянских сыров с мёдом, грушей и грецкими орехами.</div>
+                <div class="dish-price">1200 ₽</div>
+            </div>
+        </div>
+
+        <!-- КНОПКА НАЗАД -->
+        <a href="../Aisha/index1.html" class="back-button">← Назад к меню</a>
+    </div>
+</body>
+</html>
